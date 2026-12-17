@@ -35,6 +35,8 @@ jobs:
           go-version: "1.27"
       - name: install NUT
         run: sudo apt-get update && sudo apt-get install -y nut-server nut-client
+      - name: keep packaged NUT systemd units out of the tests
+        run: sudo systemctl mask --now nut.target nut-driver.target nut-driver-enumerator.path nut-driver-enumerator.service nut-server.service nut-monitor.service
       - name: shed-signal test (single secondary)
         run: sudo --preserve-env=PATH ./test/integration/shed_test.sh
       - name: shed-signal test (two servers, one unreachable)
